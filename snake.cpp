@@ -1,8 +1,6 @@
 #include <iostream>
 #include <conio.h>
 #include <windows.h>
-#include <cstdlib>
-#include <ctime>
 using namespace std;
 
 bool gameOver;
@@ -18,12 +16,8 @@ void Setup() {
     dir = STOP;
     x = width / 2;
     y = height / 2;
-
-    do {
-        fruitX = rand() % width;
-        fruitY = rand() % height;
-    } while (fruitX == x && fruitY == y);
-
+    fruitX = rand() % width;
+    fruitY = rand() % height;
     score = 0;
 }
 
@@ -36,9 +30,7 @@ void Draw() {
 
     for (int i = 0; i < height; i++) {
         for (int j = 0; j < width; j++) {
-
-            if (j == 0)
-                cout << "#";
+            if (j == 0) cout << "#";
 
             if (i == y && j == x)
                 cout << "O";
@@ -47,16 +39,16 @@ void Draw() {
             else
                 cout << " ";
 
-            if (j == width - 1)
-                cout << "#";
+            if (j == width - 1) cout << "#";
         }
         cout << endl;
     }
 
     for (int i = 0; i < width + 2; i++)
         cout << "#";
+    cout << endl;
 
-    cout << "\nScore: " << score << endl;
+    cout << "Score: " << score << endl;
 }
 
 void Input() {
@@ -85,25 +77,18 @@ void Logic() {
 
     if (x == fruitX && y == fruitY) {
         score += 10;
-
-        do {
-            fruitX = rand() % width;
-            fruitY = rand() % height;
-        } while (fruitX == x && fruitY == y);
+        fruitX = rand() % width;
+        fruitY = rand() % height;
     }
 }
 
 int main() {
-    srand(time(0));
     Setup();
-
     while (!gameOver) {
         Draw();
         Input();
         Logic();
         Sleep(100);
     }
-
-    cout << "\nGame Over!\n";
     return 0;
 }
